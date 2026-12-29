@@ -1,0 +1,9 @@
+name: ring-lever-rule
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13
+  - gcc_linux-64=13.3.0
+  - pip
+  - pip:
+      - -r requirements.txt
