@@ -60,7 +60,7 @@ def lever_points():
             lR=b['L_ring']/b['eta']; lC=(b['L_remnant']+b['L_other']+b['L_planet']+(0 if b.get('spin_in_remnant') else b['L_spin']))/(1-b['eta']); out.append((r,b['eta'],(lC-b['L_initial'])/(lC-lR),(b['L_total']-b['L_initial'])/b['L_initial']))
     return out
 def cascades():
-    C=pickle.load(open(os.path.join(RES,'cascades.pkl'),'rb')); fig,axs=plt.subplots(2,2,figsize=(W_,5.0),layout='constrained')
+    C=pickle.load(open(os.path.join(RES,'cascades.pkl'),'rb')); fig,axs=plt.subplots(2,2,figsize=(W_,4.6),layout='constrained')
     ax=axs[0,0]; L=lever_points()
     for s in (0.,.45): xy=np.array([v[1:3] for v in L if v[0]['s']==s]); ax.loglog(xy[:,0],xy[:,1],SPIN[s][1],mfc='none',mec=SPIN[s][0],mew=.9,label=SPIN[s][2])
     lim=[min(v[1] for v in L)*.6,.6]; ax.plot(lim,lim,c='k',lw=.7,zorder=0); ax.set(xlabel=r'Ring fraction counted, $\eta$',ylabel='Ring fraction from Eq. (4)'); ax.legend(loc='upper left'); title(ax,'a','Momentum balance')
@@ -80,7 +80,7 @@ def cascades():
 def grammar():
     from matplotlib.patches import FancyBboxPatch,FancyArrowPatch,Circle
     G=json.load(open(os.path.join(RES,'grammar.json'))); K_=G['kappa']; pop='ABC'
-    fig=plt.figure(figsize=(W_,6.3),layout='constrained'); gs=fig.add_gridspec(3,2,height_ratios=(1.45,1,1)); axs=[fig.add_subplot(gs[0,:]),*(fig.add_subplot(gs[i,j]) for i in (1,2) for j in (0,1))]
+    fig=plt.figure(figsize=(W_,5.6),layout='constrained'); gs=fig.add_gridspec(3,2,height_ratios=(1.45,1,1)); axs=[fig.add_subplot(gs[0,:]),*(fig.add_subplot(gs[i,j]) for i in (1,2) for j in (0,1))]
     ax=axs[0]; ax.set_xlim(2,96); ax.set_ylim(1,60); ax.axis('off'); COL=dict(B='#DCDDEF',D='#E9E9E9',W='#CBE7CF',C='#8DCFB4',O='#C1DDF0',P='#F3C3C8',E='#F6E0B8'); pos=dict(B=(9,30),D=(33,30),W=(50,30),C=(67,30),O=(84,30),P=(50,6),E=(67,54)); nm=dict(B='satellite',D='below',W='window',C='corridor',O='outside',P='planet',E='escape')
     ax.add_patch(FancyBboxPatch((42.5,17.5),32,21.5,boxstyle='round,pad=0,rounding_size=2.5',fc='#FFF6E3',ec=GOLD,lw=.9,zorder=0)); ax.text(58.5,19.6,'main rings',ha='center',va='center',fontsize=8.5,color='#8A5A00')
     ax.add_patch(FancyBboxPatch((25,14.5),68,29.5,boxstyle='round,pad=0,rounding_size=3',fc='none',ec='#8A8F98',lw=.8,ls=(0,(4,2)),zorder=0)); ax.text(26.3,16.8,'bound debris',ha='left',va='center',fontsize=8.5,color='#444444')
@@ -132,7 +132,7 @@ QS=(1.03,1.06,1.09,1.12,1.15,1.16,1.17,1.18,1.19,1.2,1.3,1.4)
 def at(q,s): return [r for r in sel(('grid','conv','edge'),q=float(q),s=s,N=8000)]
 def mean2(l,w): return ((w*l).sum()/w.sum())**2
 def supply():
-    fig,axs=plt.subplots(2,2,figsize=(W_,5.0),layout='constrained'); lim=T.UP/1.96
+    fig,axs=plt.subplots(2,2,figsize=(W_,4.6),layout='constrained'); lim=T.UP/1.96
     ax=axs[0,0]
     for s in (.45,0.,-.45):
         c,mk,t=SPIN[s]; qs=[q for q in QS if at(q,s)]
